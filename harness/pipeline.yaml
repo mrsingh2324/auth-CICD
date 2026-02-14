@@ -1,0 +1,27 @@
+pipeline:
+  name: Auth-CI-CD
+  identifier: AuthCICD
+  projectIdentifier: default
+  orgIdentifier: default
+  stages:
+    - stage:
+        name: Build
+        identifier: Build
+        type: CI
+        spec:
+          cloneCodeRepo: true
+          infrastructure:
+            type: KubernetesDirect
+            spec:
+              connectorRef: k8s-cluster-connector
+          execution:
+            steps:
+              - step:
+                  type: BuildAndPushDockerRegistry
+                  name: Build and Push
+                  identifier: BuildAndPush
+                  spec:
+                    connectorRef: dockerhub-connector
+                    repo: <+input>
+                    tags:
+                      - <+pipeline.sequenceId>

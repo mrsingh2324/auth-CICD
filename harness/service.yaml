@@ -1,0 +1,28 @@
+service:
+  name: auth-service
+  identifier: authservice
+  serviceDefinition:
+    type: Kubernetes
+    spec:
+      artifacts:
+        primary:
+          primaryArtifactRef: <+input>
+          sources:
+            - spec:
+                connectorRef: account.harnessImage
+                imagePath: library/auth-api
+                tag: <+input>
+              type: DockerHub
+      manifests:
+        - manifest:
+            identifier: k8s_manifests
+            type: K8sManifest
+            spec:
+              store:
+                type: Github
+                spec:
+                  connectorRef: <+input>
+                  gitFetchType: Branch
+                  paths: ["k8s/"]
+                  repoName: <+input>
+                  branch: main
